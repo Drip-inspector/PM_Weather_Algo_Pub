@@ -1,0 +1,101 @@
+# Backtest V2 calibration: residual sigma + bias (24h lead, per routed provider)
+# Source: backtest_v2.db, Jan-Dec 2025, 365 days, n>=90 per cell
+# sigma = sqrt(RMSE² - bias²) = residual scatter after bias correction
+# bias convention: actual - forecast (positive = forecast under-predicts)
+# UPDATED 2026-02-24: Added bias values, corrected sigma, switched Miami/Ankara providers
+
+london:        # Provider: ICON
+  winter: {sigma: 0.876, bias: 0.259}
+  spring: {sigma: 1.216, bias: 0.211}
+  summer: {sigma: 1.069, bias: 0.249}
+  fall:   {sigma: 0.918, bias: -0.035}
+  # 48h lead (2-day whitelist)
+  lead_2d:
+    winter: {sigma: 0.967, bias: 0.506}
+    spring: {sigma: 1.319, bias: -0.105}
+    summer: {sigma: 1.570, bias: 0.176}
+    fall:   {sigma: 1.207, bias: 0.134}
+
+miami:         # Provider: ARPEGE (SWITCHED from GEM — lower residual sigma)
+  winter: {sigma: 1.294, bias: 0.207}
+  spring: {sigma: 0.953, bias: -0.219}
+  summer: {sigma: 1.364, bias: 0.194}
+  fall:   {sigma: 1.137, bias: 1.563}
+  # 48h lead (2-day whitelist)
+  lead_2d:
+    winter: {sigma: 1.411, bias: 0.294}
+    spring: {sigma: 0.994, bias: -0.264}
+    summer: {sigma: 1.394, bias: 0.115}
+    fall:   {sigma: 1.260, bias: 1.577}
+
+paris:         # Provider: ICON
+  winter: {sigma: 1.312, bias: 0.563}
+  spring: {sigma: 1.142, bias: 0.244}
+  summer: {sigma: 1.129, bias: 0.541}
+  fall:   {sigma: 1.133, bias: 0.361}
+
+wellington:    # Provider: UKMO (SH seasons: Feb=summer)
+  winter: {sigma: 0.963, bias: 0.709}
+  spring: {sigma: 1.031, bias: 0.547}
+  summer: {sigma: 1.415, bias: 0.049}
+  fall:   {sigma: 1.179, bias: 0.562}
+
+ankara:        # Provider: ECMWF (SWITCHED from ARPEGE — lower residual sigma)
+  winter: {sigma: 1.230, bias: 0.660}
+  spring: {sigma: 1.217, bias: 1.267}
+  summer: {sigma: 0.971, bias: 0.385}
+  fall:   {sigma: 1.152, bias: 0.746}
+
+seoul:         # Provider: ICON (summer blocked separately)
+  winter: {sigma: 0.992, bias: 0.316}
+  spring: {sigma: 1.397, bias: 0.616}
+  summer: {sigma: 1.546, bias: 2.629}
+  fall:   {sigma: 1.071, bias: 0.953}
+  # 48h lead (2-day whitelist)
+  lead_2d:
+    winter: {sigma: 1.218, bias: 0.628}
+    spring: {sigma: 1.574, bias: 0.392}
+    summer: {sigma: 1.588, bias: 2.598}
+    fall:   {sigma: 1.211, bias: 0.977}
+
+new_york:      # Provider: ICON
+  winter: {sigma: 1.214, bias: 1.127}
+  spring: {sigma: 1.740, bias: 0.642}
+  summer: {sigma: 1.244, bias: 0.365}
+  fall:   {sigma: 1.042, bias: 0.198}
+
+toronto:       # Provider: ICON
+  winter: {sigma: 1.175, bias: 1.301}
+  spring: {sigma: 1.784, bias: 1.130}
+  summer: {sigma: 1.133, bias: 0.578}
+  fall:   {sigma: 0.891, bias: 0.516}
+
+seattle:       # Provider: GEM (spring/summer blocked separately)
+  winter: {sigma: 1.097, bias: 0.106}
+  spring: {sigma: 1.719, bias: -0.543}
+  summer: {sigma: 1.767, bias: -1.100}
+  fall:   {sigma: 1.382, bias: -0.104}
+  # 48h lead (2-day whitelist)
+  lead_2d:
+    winter: {sigma: 1.216, bias: 0.851}
+    spring: {sigma: 1.478, bias: 0.615}
+    summer: {sigma: 2.379, bias: 1.617}
+    fall:   {sigma: 1.535, bias: 1.253}
+
+los_angeles:   # Provider: ICON (SWITCHED from UKMO 2026-02-24; winter/fall blocked separately)
+  winter: {sigma: 1.599, bias: -0.360}
+  spring: {sigma: 1.875, bias: -2.043}
+  summer: {sigma: 0.990, bias: 0.274}
+  fall:   {sigma: 1.341, bias: 0.223}
+
+buenos_aires:  # Provider: UKMO (most months blocked; SH seasons)
+  winter: {sigma: 1.572, bias: 1.561}
+  spring: {sigma: 1.312, bias: -0.034}
+  summer: {sigma: 1.588, bias: -0.068}
+  fall:   {sigma: 1.971, bias: 0.114}
+
+chicago:       # Provider: ICON
+  winter: {sigma: 1.563, bias: 1.092}
+  spring: {sigma: 1.407, bias: 1.250}
+  summer: {sigma: 1.522, bias: 0.378}
+  fall:   {sigma: 1.162, bias: 0.692}

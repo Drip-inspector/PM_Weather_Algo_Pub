@@ -1,0 +1,159 @@
+# Provider Routing Configuration
+# Updated 2026-02-21: Backtest V2 results applied (365 days Jan-Dec 2025)
+# All MAE values are 24h lead time from Backtest V2 unless noted
+
+providers:
+  icon_seamless:
+    api: open_meteo
+    endpoint: https://api.open-meteo.com/v1/forecast
+    params:
+      models: icon_seamless
+    cities:
+      - london        # SWITCHED from GFS | 0.80C annual | winter 0.69C (best all seasons)
+      - chicago       # 1.35C annual
+      - toronto       # 1.23C annual
+      - seoul         # SWITCHED from GFS | 0.88C winter | ICON validated vs GFS on warm spells
+      - new_york      # REMOVED from blacklist | 1.13C annual (best annually)
+      - paris         # NEW CITY | 1.01C annual | stable at 48h (1.25C)
+      - los_angeles   # SWITCHED from UKMO 2026-02-24 | ICON winter RMSE 1.64 vs UKMO 2.21 | avoid ECMWF (coord bug)
+
+  gem_seamless:
+    api: open_meteo
+    endpoint: https://api.open-meteo.com/v1/forecast
+    params:
+      models: gem_seamless
+    cities:
+      - seattle       # SWITCHED from ICON | 1.18C annual | winter 0.85C (best in winter)
+
+  arpege_seamless:
+    api: open_meteo
+    endpoint: https://api.open-meteo.com/v1/forecast
+    params:
+      models: arpege_seamless
+    cities:
+      - miami         # SWITCHED from GEM 2026-02-24 | winter resid σ 1.29 vs GEM 1.46
+
+  ecmwf_ifs025:
+    api: open_meteo
+    endpoint: https://api.open-meteo.com/v1/forecast
+    params:
+      models: ecmwf_ifs025
+    cities:
+      - ankara        # SWITCHED from ARPEGE 2026-02-24 | winter resid σ 1.23 vs ARPEGE 1.36
+
+  ukmo_seamless:
+    api: open_meteo
+    endpoint: https://api.open-meteo.com/v1/forecast
+    params:
+      models: ukmo_seamless
+    cities:
+      - wellington    # REMOVED from blacklist | 1.05C annual | excellent all year, stable at 48h (1.09C)
+      - buenos_aires  # REMOVED from blacklist | 1.31C annual | SH summer (NH winter) 1.11C
+
+  gfs_seamless:
+    api: open_meteo
+    endpoint: https://api.open-meteo.com/v1/forecast
+    params:
+      models: gfs_seamless
+    cities: []
+    # No active cities - GFS removed from London (->ICON), Miami (->GEM), Seoul (->ICON)
+    # WARNING: GFS Seoul spring/summer = 5.24C MAE (-5.21C cold bias). Never route Seoul to GFS.
+
+  # BLACKLISTED - not routed
+  # - atlanta       # ICON winter 1.91C - blacklisted 2026-02-21
+  # - dallas        # ICON 1.27C - kept blacklisted per Drip
+
+# City MAE values for edge threshold / Kelly sizing (Celsius, 24h lead)
+# Source: Weather Backtest V2, Jan-Dec 2025, 365 days
+city_mae:
+  # Active cities (sorted by MAE)
+  london: 0.80        # ICON annual
+  miami: 0.99         # ARPEGE winter (switched from GEM 2026-02-24)
+  paris: 1.01         # ICON annual
+  wellington: 1.05    # UKMO annual
+  ankara: 1.08        # ECMWF winter (switched from ARPEGE 2026-02-24)
+  seoul: 0.88         # ICON winter (seasonal - summer/spring 1.5-2.0C; only trade in winter)
+  new_york: 1.13      # ICON annual
+  seattle: 1.18       # GEM annual
+  los_angeles: 1.45   # ICON annual (switched from UKMO 2026-02-24; avoid ECMWF coord bug)
+  toronto: 1.23       # ICON annual
+  dallas: 1.27        # ICON - blacklisted per Drip
+  buenos_aires: 1.31  # UKMO annual (SH summer = NH winter: 1.11C; annual conservative)
+  chicago: 1.35       # ICON annual
+  atlanta: 1.91       # ICON winter - blacklisted 2026-02-21
+
+# Seasonal blocks: months where sigma >= 1.5C (city not tradeable)
+# Based on Backtest V2 routed-provider seasonal sigma
+seasonal_blocks:
+  seoul:        [6, 7, 8]           # Summer: ICON sigma 1.55C
+  seattle:      [3, 4, 5, 6, 7, 8] # Spring+Summer: GEM sigma 1.72/1.77C
+  los_angeles:  [1, 2, 9, 10, 11, 12] # Winter+Fall: ICON sigma 1.60/1.34C (switched from UKMO)
+  buenos_aires: [1, 2, 6, 7, 8, 9, 10, 11, 12] # Only Mar-May tradeable (Spring 1.31C)
+  chicago:      [12, 1, 2]          # Winter: ICON sigma 1.56C (added 2026-02-24)
+
+# Fallback chains per city (order matters - try in sequence)
+# Based on Backtest V2 MAE rankings (24h lead, annual average)
+# When primary provider fails, try these in order
+fallback_chains:
+  london:       [icon_seamless, ukmo_seamless, ecmwf_ifs025]
+  miami:        [arpege_seamless, gem_seamless, icon_seamless]  # Primary now ARPEGE
+  paris:        [ukmo_seamless, icon_seamless, ecmwf_ifs025]
+  wellington:   [ukmo_seamless, icon_seamless, gem_seamless]
+  ankara:       [ecmwf_ifs025, icon_seamless, gem_seamless]  # Primary now ECMWF
+  seoul:        [icon_seamless, gem_seamless, ecmwf_ifs025]  # NO GFS/JMA/UKMO
+  new_york:     [icon_seamless, gem_seamless, ukmo_seamless]
+  seattle:      [ukmo_seamless, gem_seamless, icon_seamless]
+  los_angeles:  [icon_seamless, ukmo_seamless, gfs_hrrr]     # NO ECMWF; primary now ICON
+  toronto:      [icon_seamless, ukmo_seamless, gem_seamless] # NO JMA
+  buenos_aires: [ukmo_seamless, ecmwf_ifs025, icon_seamless]
+  chicago:      [gem_seamless, icon_seamless, gfs_hrrr]
+
+# Providers that must NEVER be used for specific cities
+# Based on catastrophic MAE > 4°C in Backtest V2
+provider_exclusions:
+  seoul:        [gfs_seamless, jma_seamless, ukmo_seamless]  # GFS 5.24C, JMA 5.16C, UKMO 4.63C
+  los_angeles:  [ecmwf_ifs025]  # 6.26C coordinate bug
+  toronto:      [jma_seamless]  # 4.28C summer cold bias
+  wellington:   [gfs_seamless]  # 1.57C annual - poor accuracy
+  buenos_aires: [gfs_seamless]  # 2.60C summer warm bias
+
+# Fallback provider sigma values (annual average)
+# Used when fallback provider is engaged instead of primary
+# Formula: sigma = sqrt(RMSE² - bias²) from Backtest V2
+fallback_provider_sigma:
+  seoul:
+    gem_seamless:    1.39
+    ecmwf_ifs025:    1.20
+  los_angeles:
+    ukmo_seamless:   1.77     # Former primary
+    gfs_hrrr:        1.61
+  toronto:
+    ukmo_seamless:   1.45
+    gem_seamless:    1.32
+  london:
+    ukmo_seamless:   0.97
+    ecmwf_ifs025:    0.95
+  miami:
+    gem_seamless:    1.46     # Former primary, winter resid σ
+    icon_seamless:   1.42
+  paris:
+    icon_seamless:   1.05
+    ecmwf_ifs025:    1.15
+  wellington:
+    icon_seamless:   1.05
+    gem_seamless:    1.20
+  ankara:
+    icon_seamless:   1.30     # 2nd best winter resid σ
+    gem_seamless:    1.27
+  new_york:
+    gem_seamless:    1.20
+    ukmo_seamless:   1.24
+  seattle:
+    gem_seamless:    1.18
+    icon_seamless:   1.19
+  buenos_aires:
+    ecmwf_ifs025:    1.35
+    icon_seamless:   1.37
+  chicago:
+    icon_seamless:   1.35
+    gfs_hrrr:        1.40

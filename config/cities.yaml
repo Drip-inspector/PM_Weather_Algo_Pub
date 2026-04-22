@@ -1,0 +1,146 @@
+cities:
+  london:
+    name: London
+    airport: London City Airport
+    icao: EGLC
+    lat: 51.5053
+    lon: 0.0553
+    temp_unit: C
+    country: uk
+    nws_enabled: false
+
+  new_york:
+    name: New York
+    airport: LaGuardia
+    icao: KLGA
+    lat: 40.7769
+    lon: -73.8740
+    temp_unit: F
+    country: us
+    nws_enabled: true
+    nws_zone: NYZ072
+
+  miami:
+    name: Miami
+    airport: Miami International
+    icao: KMIA
+    lat: 25.7959
+    lon: -80.2870
+    temp_unit: F
+    country: us
+    nws_enabled: true
+    nws_zone: FLZ074
+
+  chicago:
+    name: Chicago
+    airport: O'Hare
+    icao: KORD
+    lat: 41.9742
+    lon: -87.9073
+    temp_unit: F
+    country: us
+    nws_enabled: true
+    nws_zone: ILZ014
+
+  buenos_aires:
+    name: Buenos Aires
+    airport: Ezeiza
+    icao: SAEZ
+    lat: -34.8222
+    lon: -58.5358
+    temp_unit: C
+    country: ar
+    nws_enabled: false
+
+  seattle:
+    name: Seattle
+    airport: Seattle-Tacoma
+    icao: KSEA
+    lat: 47.4502
+    lon: -122.3088
+    temp_unit: F
+    country: us
+    nws_enabled: true
+    nws_zone: WAZ558
+
+  toronto:
+    name: Toronto
+    airport: Pearson
+    icao: CYYZ
+    lat: 43.6777
+    lon: -79.6248
+    temp_unit: C
+    country: ca
+    nws_enabled: false
+
+  dallas:
+    name: Dallas
+    airport: Love Field
+    icao: KDAL
+    lat: 32.8471
+    lon: -96.8518
+    temp_unit: F
+    country: us
+    nws_enabled: true
+    nws_zone: TXZ103
+
+  atlanta:
+    name: Atlanta
+    airport: Hartsfield-Jackson
+    icao: KATL
+    lat: 33.6407
+    lon: -84.4277
+    temp_unit: F
+    country: us
+    nws_enabled: true
+    nws_zone: GAZ021
+
+  seoul:
+    name: Seoul
+    airport: Incheon
+    icao: RKSI
+    lat: 37.4691
+    lon: 126.4505
+    temp_unit: C
+    country: kr
+    nws_enabled: false
+
+  ankara:
+    name: Ankara
+    airport: Esenboga
+    icao: LTAC
+    lat: 40.1281
+    lon: 32.9951
+    temp_unit: C
+    country: tr
+    nws_enabled: false
+
+  wellington:
+    name: Wellington
+    airport: Wellington
+    icao: NZWN
+    lat: -41.3272
+    lon: 174.8050
+    temp_unit: C
+    country: nz
+    nws_enabled: false
+
+  los_angeles:
+    name: Los Angeles
+    airport: LAX
+    icao: KLAX
+    lat: 33.9425
+    lon: -118.4081
+    temp_unit: F
+    country: us
+    nws_enabled: true
+    nws_zone: CAZ041
+  paris:
+    name: Paris
+    airport: Charles de Gaulle
+    icao: LFPG
+    lat: 49.0097
+    lon: 2.5478
+    temp_unit: C
+    country: fr
+    nws_enabled: false

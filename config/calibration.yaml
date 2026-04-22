@@ -1,0 +1,384 @@
+metadata:
+  generated: 2026-02-12 19:29:48 UTC
+  description: Calibrated uncertainty values from historical forecast errors
+  data_days: 90
+cities:
+  ankara:
+    lead_1d:
+      sigma: 0.85
+      bias: 0.36
+      distribution: t
+      df: 3
+      n_samples: 90
+      coverage_68: 0.578
+      coverage_95: 0.878
+      mae: 0.98
+      rmse: 1.28
+    lead_2d:
+      sigma: 1.46
+      bias: 0.14
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.722
+      coverage_95: 0.933
+      mae: 1.16
+      rmse: 1.46
+    lead_3d:
+      sigma: 1.22
+      bias: 0.45
+      distribution: t
+      df: 5
+      n_samples: 90
+      coverage_68: 0.644
+      coverage_95: 0.867
+      mae: 1.22
+      rmse: 1.58
+  atlanta:
+    lead_1d:
+      sigma: 1.0
+      bias: 1.68
+      distribution: t
+      df: 3
+      n_samples: 90
+      coverage_68: 0.578
+      coverage_95: 0.9
+      mae: 1.85
+      rmse: 2.16
+    lead_2d:
+      sigma: 1.46
+      bias: 1.37
+      distribution: t
+      df: 4
+      n_samples: 90
+      coverage_68: 0.6
+      coverage_95: 0.878
+      mae: 1.9
+      rmse: 2.33
+    lead_3d:
+      sigma: 2.06
+      bias: 1.17
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.689
+      coverage_95: 0.944
+      mae: 1.96
+      rmse: 2.36
+  buenos_aires:
+    lead_1d:
+      sigma: 1.27
+      bias: -0.48
+      distribution: t
+      df: 5
+      n_samples: 90
+      coverage_68: 0.644
+      coverage_95: 0.889
+      mae: 1.29
+      rmse: 1.69
+    lead_2d:
+      sigma: 1.35
+      bias: -0.62
+      distribution: t
+      df: 7
+      n_samples: 90
+      coverage_68: 0.633
+      coverage_95: 0.922
+      mae: 1.36
+      rmse: 1.75
+    lead_3d:
+      sigma: 1.44
+      bias: -0.48
+      distribution: t
+      df: 6
+      n_samples: 90
+      coverage_68: 0.644
+      coverage_95: 0.933
+      mae: 1.37
+      rmse: 1.84
+  chicago:
+    lead_1d:
+      sigma: 1.13
+      bias: 0.93
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.7
+      coverage_95: 0.956
+      mae: 1.17
+      rmse: 1.46
+    lead_2d:
+      sigma: 1.4
+      bias: 1.24
+      distribution: t
+      df: 5
+      n_samples: 90
+      coverage_68: 0.611
+      coverage_95: 0.9
+      mae: 1.72
+      rmse: 2.14
+    lead_3d:
+      sigma: 1.91
+      bias: 1.21
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.733
+      coverage_95: 0.967
+      mae: 1.81
+      rmse: 2.25
+  dallas:
+    lead_1d:
+      sigma: 1.8
+      bias: 1.07
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.689
+      coverage_95: 0.956
+      mae: 1.71
+      rmse: 2.08
+    lead_2d:
+      sigma: 2.21
+      bias: 0.7
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.622
+      coverage_95: 0.956
+      mae: 1.91
+      rmse: 2.31
+    lead_3d:
+      sigma: 2.12
+      bias: 0.64
+      distribution: t
+      df: 6
+      n_samples: 90
+      coverage_68: 0.656
+      coverage_95: 0.911
+      mae: 2.0
+      rmse: 2.66
+  london:
+    lead_1d:
+      sigma: 0.77
+      bias: 0.49
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.667
+      coverage_95: 0.989
+      mae: 0.76
+      rmse: 0.9
+    lead_2d:
+      sigma: 0.88
+      bias: 0.63
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.678
+      coverage_95: 0.944
+      mae: 0.89
+      rmse: 1.08
+    lead_3d:
+      sigma: 0.91
+      bias: 0.64
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.667
+      coverage_95: 0.944
+      mae: 0.9
+      rmse: 1.11
+  los_angeles:
+    lead_1d:
+      sigma: 1.52
+      bias: 0.33
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.678
+      coverage_95: 0.944
+      mae: 1.2
+      rmse: 1.54
+    lead_2d:
+      sigma: 2.16
+      bias: 0.06
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.778
+      coverage_95: 0.944
+      mae: 1.67
+      rmse: 2.15
+    lead_3d:
+      sigma: 1.72
+      bias: 0.43
+      distribution: t
+      df: 4
+      n_samples: 90
+      coverage_68: 0.644
+      coverage_95: 0.889
+      mae: 1.77
+      rmse: 2.28
+  miami:
+    lead_1d:
+      sigma: 0.67
+      bias: 0.9
+      distribution: t
+      df: 5
+      n_samples: 90
+      coverage_68: 0.689
+      coverage_95: 0.889
+      mae: 1.04
+      rmse: 1.26
+    lead_2d:
+      sigma: 0.81
+      bias: 0.85
+      distribution: t
+      df: 4
+      n_samples: 90
+      coverage_68: 0.644
+      coverage_95: 0.878
+      mae: 1.1
+      rmse: 1.32
+    lead_3d:
+      sigma: 0.75
+      bias: 0.98
+      distribution: t
+      df: 3
+      n_samples: 90
+      coverage_68: 0.633
+      coverage_95: 0.822
+      mae: 1.2
+      rmse: 1.4
+  new_york:
+    lead_1d:
+      sigma: 1.61
+      bias: 1.28
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.7
+      coverage_95: 0.933
+      mae: 1.64
+      rmse: 2.05
+    lead_2d:
+      sigma: 1.62
+      bias: 1.43
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.667
+      coverage_95: 0.978
+      mae: 1.71
+      rmse: 2.15
+    lead_3d:
+      sigma: 1.81
+      bias: 1.4
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.633
+      coverage_95: 0.956
+      mae: 1.81
+      rmse: 2.28
+  seattle:
+    lead_1d:
+      sigma: 0.67
+      bias: 0.39
+      distribution: t
+      df: 6
+      n_samples: 90
+      coverage_68: 0.7
+      coverage_95: 0.9
+      mae: 0.7
+      rmse: 0.88
+    lead_2d:
+      sigma: 0.84
+      bias: 0.38
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.733
+      coverage_95: 0.944
+      mae: 0.71
+      rmse: 0.92
+    lead_3d:
+      sigma: 1.02
+      bias: 0.37
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.744
+      coverage_95: 0.944
+      mae: 0.85
+      rmse: 1.08
+  seoul:
+    lead_1d:
+      sigma: 1.0
+      bias: 0.13
+      distribution: t
+      df: 4
+      n_samples: 90
+      coverage_68: 0.6
+      coverage_95: 0.911
+      mae: 1.0
+      rmse: 1.35
+    lead_2d:
+      sigma: 1.4
+      bias: -0.05
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.744
+      coverage_95: 0.933
+      mae: 1.02
+      rmse: 1.4
+    lead_3d:
+      sigma: 1.42
+      bias: -0.22
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.711
+      coverage_95: 0.967
+      mae: 1.07
+      rmse: 1.43
+  toronto:
+    lead_1d:
+      sigma: 1.11
+      bias: 1.24
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.711
+      coverage_95: 0.933
+      mae: 1.38
+      rmse: 1.66
+    lead_2d:
+      sigma: 1.09
+      bias: 1.23
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.722
+      coverage_95: 0.944
+      mae: 1.37
+      rmse: 1.64
+    lead_3d:
+      sigma: 1.3
+      bias: 1.18
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.733
+      coverage_95: 0.911
+      mae: 1.41
+      rmse: 1.75
+  wellington:
+    lead_1d:
+      sigma: 1.16
+      bias: 1.35
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.689
+      coverage_95: 0.933
+      mae: 1.6
+      rmse: 1.78
+    lead_2d:
+      sigma: 1.26
+      bias: 1.28
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.722
+      coverage_95: 0.956
+      mae: 1.58
+      rmse: 1.79
+    lead_3d:
+      sigma: 1.19
+      bias: 1.26
+      distribution: normal
+      n_samples: 90
+      coverage_68: 0.7
+      coverage_95: 0.967
+      mae: 1.5
+      rmse: 1.73

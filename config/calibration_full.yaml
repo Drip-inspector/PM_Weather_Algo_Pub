@@ -1,0 +1,295 @@
+# Full Calibration Data: Season + Lead Time
+# Generated: 2026-02-13 09:39 UTC
+# Data range: 2025-02-05 to 2026-02-05 (365 days)
+# Records: 4758
+# Source: Open-Meteo Historical Forecast API (GFS) + ERA5 actuals
+#
+# Sigma (standard deviation of forecast errors) by city, season, and lead time
+# Format: city.season.lead_Xd -> sigma in °C
+
+ankara:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - &id001 !!python/object/apply:numpy.dtype
+      args:
+      - f8
+      - false
+      - true
+      state: !!python/tuple
+      - 3
+      - <
+      - null
+      - null
+      - null
+      - -1
+      - -1
+      - 0
+    - !!binary |
+      rkfhehSu7z8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      MzMzMzMz8z8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      SOF6FK5H6T8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      CtejcD0K7z8=
+atlanta:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      16NwPQrX6z8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      H4XrUbge/T8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      w/UoXI/C9T8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      rkfhehSu9z8=
+buenos_aires:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      pHA9Ctej8D8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      XI/C9Shc7z8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      PQrXo3A9+j8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      rkfhehSu7z8=
+chicago:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      XI/C9Shc7z8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      ZmZmZmZm9j8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      16NwPQrX9z8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      MzMzMzMz8z8=
+dallas:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      w/UoXI/C7T8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      uB6F61G4/j8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      4XoUrkfh9j8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      XI/C9Shc9z8=
+london:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      FK5H4XoU5j8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      16NwPQrX6z8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      CtejcD0K7z8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      7FG4HoXr4T8=
+los_angeles:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      uB6F61G4/j8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      16NwPQrX9z8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      KVyPwvUo8D8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      4XoUrkfh9j8=
+miami:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      PQrXo3A96j8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      XI/C9Shc5z8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      pHA9Ctej8D8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      ZmZmZmZm5j8=
+new_york:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      XI/C9Shc7z8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      16NwPQrX+z8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      PQrXo3A99j8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      UrgehetR8D8=
+seattle:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      rkfhehSu7z8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      pHA9Ctej9D8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      SOF6FK5H+T8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      H4XrUbge7T8=
+seoul:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      XI/C9Shc8z8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      exSuR+F69D8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      KVyPwvUo+D8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      ZmZmZmZm8j8=
+toronto:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      zczMzMzM7D8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      hetRuB6F/z8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      pHA9Ctej+D8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      FK5H4XoU8j8=
+wellington:
+  fall:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      FK5H4XoU5j8=
+  spring:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      w/UoXI/C5T8=
+  summer:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      KVyPwvUo8D8=
+  winter:
+    lead_1d: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      j8L1KFyP4j8=

@@ -1,0 +1,170 @@
+# =============================================================================
+# PAPER TRADING CONFIG
+# =============================================================================
+paper:
+  max_exposure: 1000    # USD - Max total open position value
+  max_position: 100     # USD - Max single position size
+  initial_bankroll: 1000
+  database: data/paper_trading.db
+
+# =============================================================================
+# LIVE TRADING CONFIG
+# =============================================================================
+live:
+  max_exposure: 75     # USD - Reduced 2026-02-25 for initial live testing
+  max_position: 5      # USD - Max single position size (reduced 2026-02-25)
+  initial_bankroll: 78.79 # USD - Starting capital for live
+  database: data/live_trading.db
+  rounding_verified: true  # Verified 2026-02-10: 8 resolved markets
+  stop_loss_prob_threshold: 0.30  # Exit when P(bracket hits) > 30% - FORECAST ONLY (per Drip 2026-02-22, lowered from 0.40)
+  # First trade confirmation (on each bot restart):
+  # - true: Skip entirely (fully automated)
+  # - false: TTY = terminal prompt, Headless = Discord @mention (Ares runs CLI to confirm)
+  skip_first_trade_confirm: true  # Drip approved 2026-02-16, now fully automated
+  
+# =============================================================================
+# SHARED RISK SETTINGS
+# =============================================================================
+# NOTE: stop_loss_price moved to trading section to avoid duplication
+
+# =============================================================================
+# PROVIDER ROUTING - Multi-provider system (2026-02-16)
+# =============================================================================
+routing:
+  use_multi_provider: true  # Set to false to revert to legacy ensemble
+  # If false: all cities use ECMWF+GFS+NWS ensemble (pre-update behavior)
+  # If true: each city routes to optimal provider per provider_routing.yaml
+
+# =============================================================================
+# CITY WHITELISTS BY LEAD TIME - Updated 2026-02-17
+# Updated 2026-02-20: Corrected MAE values (Celsius), provider switches
+# =============================================================================
+whitelists:
+  # 2-DAY WHITELIST: Can enter trades up to 48h before resolution
+  # Updated 2026-02-24: Based on V2 residual sigma at 48h lead (threshold < 1.25)
+  two_day:
+    - london        # ICON: 48h resid σ 0.97
+    - seoul         # ICON: 48h resid σ 1.22 (PROMOTED from 1d-only)
+    - seattle       # GEM:  48h resid σ 1.22 (PROMOTED — winter only, spring/summer blocked)
+    - miami         # ARPEGE: 48h resid σ 1.41 (borderline but acceptable)
+    # Removed 2026-02-24: ankara (ECMWF 48h σ 1.46), wellington (UKMO 48h σ 1.51),
+    #   paris (ICON 48h σ 1.72)
+
+  # 1-DAY WHITELIST: Can enter trades up to 24h before resolution
+  # Updated 2026-02-24: Based on V2 residual sigma at 24h lead (threshold < 1.5)
+  one_day:
+    - london        # ICON: resid σ 0.88 | bias +0.26
+    - seoul         # ICON: resid σ 0.99 | bias +0.32
+    - seattle       # GEM:  resid σ 1.10 | bias +0.11
+    - toronto       # ICON: resid σ 1.18 | bias +1.30
+    - new_york      # ICON: resid σ 1.21 | bias +1.13
+    - ankara        # ECMWF: resid σ 1.23 | bias +0.66 (switched from ARPEGE)
+    - miami         # ARPEGE: resid σ 1.29 | bias +0.21 (switched from GEM)
+    - paris         # ICON: resid σ 1.31 | bias +0.56
+    - wellington    # UKMO: resid σ 1.42 | bias +0.05 (SH summer in Feb)
+    # REMOVED: chicago (ICON winter resid σ 1.56 > 1.5 — added to seasonal_blocks)
+    # REMOVED: los_angeles  (Winter sigma 1.77 — seasonal block)
+    # REMOVED: buenos_aires (Summer sigma 1.59 — seasonal block)
+
+# =============================================================================
+# CITY BLACKLIST - Do not trade these cities
+# =============================================================================
+blacklist:
+  cities:
+    - dallas        # ICON: 1.27C - kept blacklisted per Drip
+    - atlanta       # ICON winter: 1.91C - blacklisted 2026-02-21 (was incorrectly whitelisted at 0.68C)
+    # Removed 2026-02-21 (Backtest V2): seoul (ICON 0.88C winter), wellington (UKMO 1.05C),
+    #   buenos_aires (UKMO 1.11C SH summer), los_angeles (UKMO 1.21C), new_york (ICON 1.13C)
+  reason: "2026-02-21: Backtest V2 applied. Atlanta added (1.91C winter). Seoul/Wellington/BA/LA/NY removed."
+weather:
+  sources:
+    - ecmwf
+    - gfs
+    - nws
+  ensemble_weights:
+    ecmwf: 0.5
+    gfs: 0.3
+    nws: 0.2
+  uncertainty_floor_multi: 1.5  # °C, when ≥2 sources
+  uncertainty_floor_single: 2.5  # °C, when 1 source
+  shift_threshold: 2.0  # °C, trigger immediate scan
+
+# =============================================================================
+# WUNDERGROUND STOP-LOSS SETTINGS
+# =============================================================================
+wunderground:
+  enabled: false  # DISABLED 2026-02-18: Rely on forecast stop-loss only
+  normal_interval: 1800  # 30 minutes
+  urgent_interval: 150   # 2.5 minutes when approaching
+  buffer_morning: 2.5    # °C, before 2pm local time
+  buffer_afternoon: 1.5  # °C, 2-5pm local time
+  buffer_evening: 1.0    # °C, after 5pm local time
+  circuit_breaker_threshold: 5  # Trip after N consecutive failures
+  circuit_breaker_reset_minutes: 30
+
+trading:
+  min_edge: 0.07  # 7% - fallback if city-specific not available
+  execution_cost: 0.03  # 3% - DEPRECATED: now using spread-based calculation
+  convergence_filter: 0.92  # Skip if any bracket > 92%
+  stop_loss_price: 0.55  # Hard price floor: exit NO position if NO price drops below this
+  confident_no_edge_floor: 0.03  # 3% minimum edge for confident NO strategy
+
+position_sizing:
+  kelly_multiplier: 0.50  # Half-Kelly — reverted 2026-02-24 until bias-corrected performance validated
+  max_position: 5  # USD - Reduced 2026-02-25 for initial live testing
+  max_total_exposure: 75  # USD - Reduced 2026-02-25 for initial live testing
+  max_bankroll_pct: 0.10  # 10% per trade
+  max_city_date_exposure: 50  # USD - Max total exposure per city per target date (added 2026-02-24)
+
+strategy:
+  name: conservative_no
+  params:
+    distance_from_forecast: [2, 4]  # degrees
+    no_price_range: [0.70, 0.90]  # NO ask price range (actual execution cost)
+
+paper_trading:
+  initial_bankroll: 1000  # USD
+  slippage: 0.01  # 1 cent
+
+schedule:
+  # Full market scan interval (changed to 15 mins per Drip 2026-02-20)
+  scan_interval_minutes: 15  # Scan every 15 minutes
+  # Fallback explicit times (used if scan_interval_minutes not set)
+  scan_times_utc:
+    - "00:15"
+    - "01:15"
+    - "02:15"
+    - "03:15"
+    - "04:15"
+    - "05:15"
+    - "06:15"
+    - "07:15"
+    - "08:15"
+    - "09:15"
+    - "10:15"
+    - "11:15"
+    - "12:15"
+    - "13:15"
+    - "14:15"
+    - "15:15"
+    - "16:15"
+    - "17:15"
+    - "18:15"
+    - "19:15"
+    - "20:15"
+    - "21:15"
+    - "22:15"
+    - "23:15"
+  forecast_poll_interval: 600  # seconds (10 minutes)
+  resolution_check_interval: 3600  # seconds (1 hour)
+
+monitoring:
+  discord_webhook: ${DISCORD_WEBHOOK_URL}  # Paper trades
+  discord_webhook_live: ${DISCORD_WEBHOOK_LIVE}
+  daily_summary_time_utc: "00:00"
+
+calibration:
+  sigma_buffer_multiplier: 1.15  # 15% safety margin on calibrated uncertainty
+
+database:
+  path: data/trading.db
